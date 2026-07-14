@@ -79,8 +79,8 @@ export function Header() {
 
   return (
     <>
-      {/* Top utility bar */}
-      <div className="bg-gray-900 text-white text-xs">
+      {/* Top utility bar - hidden on mobile */}
+      <div className="bg-gray-900 text-white text-xs hidden sm:block">
         <div className="container-app flex items-center justify-between h-9">
           <div className="flex items-center gap-4">
             <div className="relative" data-dropdown="store">
@@ -145,12 +145,12 @@ export function Header() {
 
       {/* Main header */}
       <header
-        className={`sticky top-0 z-50 bg-white transition-all duration-300 ${
+        className={`sticky top-0 z-50 bg-white transition-all duration-300 overflow-hidden ${
           scrolled ? 'shadow-md' : 'shadow-sm'
         }`}
       >
         <div className="container-app">
-          <div className="flex items-center justify-between h-16 lg:h-20 gap-4 lg:gap-8">
+          <div className="flex items-center justify-between h-14 sm:h-16 lg:h-20 gap-2 sm:gap-4 lg:gap-8">
             {/* Mobile menu toggle */}
             <button
               className="lg:hidden p-2 -ml-2"
@@ -161,11 +161,11 @@ export function Header() {
             </button>
 
             {/* Logo */}
-            <Link to="/" className="flex-shrink-0">
+            <Link to="/" className="flex-shrink-0 overflow-hidden">
               <img 
                 src="/images/tm-logo.png" 
                 alt="TM Pick n Pay Online" 
-                className="h-10 w-auto"
+                className="h-10 w-auto max-w-[140px] sm:max-w-none object-contain"
               />
             </Link>
 
